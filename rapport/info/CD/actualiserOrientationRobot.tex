@@ -1,0 +1,24 @@
+\begin{algorithme}
+    \procedure
+    {actualiserOrientationRobot}
+    {\paramEntreeSortie{orientationRobot : Direction}, \paramEntree{commande : Commande}}   
+    {}
+    {}
+    {
+        \sialorssinon{commande != AV}{
+            \sialorssinon{(orientationRobot = HAUT et commande = TD) ou (orientationRobot = BAS et commande = TG)}
+                {\affecter{orientationRobot}{DROITE}}
+                {}
+            \\
+            \sialorssinon{(orientationRobot = HAUT et commande = TG) ou (orientationRobot = BAS et commande = TD)}
+                {\affecter{orientationRobot}{GAUCHE}}
+                {}
+            \\
+            \sialorssinon{(orientationRobot = DROITE et commande = TD) ou (orientationRobot = GAUCHE et commande = TG)}
+                {\affecter{orientationRobot}{BAS}}
+                {\affecter{orientationRobot}{HAUT}}
+            \\
+        }
+        {}
+    }
+\end{algorithme}

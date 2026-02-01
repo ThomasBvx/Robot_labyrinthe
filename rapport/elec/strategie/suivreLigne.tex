@@ -1,0 +1,33 @@
+L'objectif est simple, le robot doit suivre une ligne continue noire, en effectuant des virages, sans jamais perdre la ligne de suivie.
+Les deux problématiques majeures qui se sont posées à nous sont:
+
+\textbf{\\ Combien de capteurs utiliser pour suivre la ligne efficacement?}
+
+Ils nous semblait difficile d'utiliser seulement 3 capteurs pour déplacer le robot, en effet, il est indispensable
+d'utiliser 2 capteurs pour apporter une correction rapide et efficace à la trajectoire du robot pour qu'il suive une ligne droite, et 2 autres restants pour détecter les potentiels virages à gauche et à droite du robot.
+
+\textbf{\\ Où placer ces capteurs afin d'opitimser le suivi et les virages?}
+
+Ainsi, nous avions d'abord envisagé de placer deux capteurs à l’arrière du robot, de part et d’autre de la ligne, afin de détecter d’éventuelles déviations de trajectoire, c'est-à-dire si l’un des capteurs détectait la présence d’une ligne.
+Finalement, il s’est avéré plus judicieux de positionner les deux capteurs à l’avant du robot, car cette configuration permet de simplifier les virages et de corriger la trajectoire du robot de manière plus efficace.\\
+Ensuite, s'est posé la question des virages: \emph{comment aborder un virage, le plus rapidement possible, et ce, en étant sûr de recadrer le robot,
+même si le virage n'est pas un angle droit parfait?}
+Après quelques tests et réflexions, nous avons conclu qu'il était plus optimal de placer les deux capteurs à hauteur des roues, à gauche et à droite.
+De ce fait, lorsqu’un capteur détecte une ligne et qu’on ordonne au robot de prendre un virage, il effectue une rotation sur lui-même en tournant uniquement une roue, jusqu’à ce que le capteur avant, situé du même côté que le virage, soit replacé sur la ligne. Par exemple, si le robot tourne à gauche, on attend que le capteur HG détecte la ligne, et inversement. 
+
+\textbf{\\ Placement Final des Capteurs}
+
+Nous avons utilisé \underline{4 capteurs de lignes}, dénommé repectivement
+\begin{enumerate} 
+    \item HG (haut-gauche)    
+    \item HD (haut-droite)
+    \item BG (bas-gauche)
+    \item BD (bas-droite)
+\end{enumerate}
+Voici un explication plus graphique maintenant du suivi de ligne, avec les 4 capteurs répresentés par des cerlces, \textbf{vert} = Ligne Noire \textbf{Détectée}, \textbf{rouge} = Ligne Noire \textbf{NON Détectée}.
+
+\begin{figure}[H]
+    \centering
+    \includesvg[width=\textwidth]{elec/strategie/shema_robot.svg}
+    \caption{Manoeuvre Robot}
+\end{figure}

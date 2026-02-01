@@ -1,0 +1,29 @@
+\begin{algorithme}
+    \procedure
+    {casserMur}
+    {\paramEntreeSortie{lab : Labyrinthe}, \paramEntree{case1, case2 : \naturelNonNul}}   
+    {estDansLabyrinthe(lab, case1) et estDansLabyrinthe(lab, case2)}
+    {direction : Direction}
+    {
+    	\affecter{direction}{obtenirDirection(lab, case1, case2)}
+
+        \cas{direction}{
+                \casclausegenerale{HAUT}{
+                    \affecter{lab.cases[case1].liens[1]}{case2}
+                    \affecter{lab.cases[case2].liens[2]}{case1}
+                }\item{}
+                \casclausegenerale{BAS}{
+                    \affecter{lab.cases[case1].liens[2]}{case2}
+                    \affecter{lab.cases[case2].liens[1]}{case1}
+                }\item{}
+                \casclausegenerale{GAUCHE}{
+                    \affecter{lab.cases[case1].liens[3]}{case2}
+                    \affecter{lab.cases[case2].liens[4]}{case1}
+                }\item{}
+                \casclausegenerale{DROITE}{
+                    \affecter{lab.cases[case1].liens[4]}{case2}
+                    \affecter{lab.cases[case2].liens[3]}{case1}
+                }
+        }
+    }
+\end{algorithme}

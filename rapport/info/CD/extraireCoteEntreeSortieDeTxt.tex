@@ -1,0 +1,73 @@
+\begin{algorithme}
+    \fonction{extraireCoteEntreeSortieDeTxt}
+        {nomFichier : Chaine de Caractères}
+        {\naturelNonNul, \naturelNonNul, Direction, \naturelNonNul, Direction}
+        {}
+        {fichier : \typePointeur{Fichier} \\ ligne : \chaine(5) \\ entreeTemp, sortieTemp : \naturelNonNul \\ dirEntree, dirSortie : \chaine }
+        {
+            \affecter{fichier}{ouvrir(nomFichier, "r")}
+            \sialorssinon{fichier = \motclefPointeurNULL}
+                { 
+                \ecrire{"Erreur d'ouverture du fichier"} 
+                \retourner{-1} }
+                {}
+
+            \sialorssinon{lireLigne(fichier, ligne, tailleDe(ligne)) = \motclefPointeurNULL}
+                { 
+                \ecrire{"Erreur : fichier vide ou problème lors de la lecture"} 
+                \instruction{fermer(fichier)} 
+                }
+                {}  
+
+            \affecter{cote}{convertirEntier(ligne)}
+
+            \sialorssinon{lireLigne(fichier, ligne, tailleDe(ligne)) = \motclefPointeurNULL}
+                { 
+                \ecrire{"Erreur : manque d'informations pour la case d'entrée"} 
+                \instruction{fermer(fichier)} 
+                }
+                {}
+
+            \sialorssinon{analyserFormat(ligne, entreeTemp, dirEntree) != 2}
+                { 
+                \ecrire{"Erreur : format incorrect pour la case d'entrée"} 
+                \instruction{fermer(fichier)}
+                }
+                {}
+            \affecter{entree}{entreeTemp}
+            \cas{dirEntree}
+            {
+                {\casclausegenerale{H}{\affecter{positionPorteEntree}{HAUT}}}
+                {\casclausegenerale{B}{\affecter{positionPorteEntree}{BAS}}}
+                {\casclausegenerale{G}{\affecter{positionPorteEntree}{GAUCHE}}}
+                {\casclausegenerale{D}{\affecter{positionPorteEntree}{DROITE}}}
+            }
+
+            \sialorssinon{lireLigne(fichier, ligne, tailleDe(ligne)) = \motclefPointeurNULL}
+                { 
+                \ecrire{"Erreur : manque d'informations pour la case de sortie"} 
+                \instruction{fermer(fichier)} 
+                }
+                {}
+            \sialorssinon{analyserFormat(ligne, sortieTemp, dirSortie) != 2}
+                {
+                \ecrire{"Erreur : format incorrect pour la case de sortie"} 
+                \instruction{ fermer(fichier)} 
+                }
+                {}
+            \affecter{sortie}{sortieTemp}
+            \cas{dirSortie}
+            {
+                {\casclausegenerale{H}{\affecter{positionPorteSortie}{HAUT}}}
+                {\casclausegenerale{B} {\affecter{positionPorteSortie}{BAS}}}
+                {\casclausegenerale{G} {\affecter{positionPorteSortie}{GAUCHE}}}
+                {\casclausegenerale{D} {\affecter{positionPorteSortie}{DROITE}}}
+            }
+
+            \instruction{fermer(fichier)}
+
+            \retourner{1}   
+        }
+        
+ 
+\end{algorithme}

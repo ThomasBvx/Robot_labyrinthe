@@ -1,0 +1,27 @@
+\begin{algorithme}
+    \fonction{creerLabyrinthePlein}
+        {cote : \naturelNonNul, entree : \naturelNonNul, positionEntree : Direction, sortie : \naturelNonNul, positionSortie : Direction}
+        {\typePointeur{Labyrinthe}}
+        {entree $\geq$ 1 et entree $\leq$ $cote \times cote$ et sortie $\geq$ 1 et sortie $\leq$ $cote \times cote$ et entree $\neq$ sortie}
+        {lab : \typePointeur{Labyrinthe} \\ i, j, totalCases : \naturelNonNul}
+        {\instruction{\allouer{lab}}
+
+        
+        \affecter{\champPointeur{lab}{taille}}{cote}
+        \affecter{\champPointeur{lab}{entree}}{entree}
+        \affecter{\champPointeur{lab}{directionEntree}}{positionEntree}
+        \affecter{\champPointeur{lab}{sortie}}{sortie}
+        \affecter{\champPointeur{lab}{directionSortie}}{positionSortie}
+        
+	\affecter{totalCases}{$cote \times cote$}
+        \affecter{cases}{ListeCases.initVide()}
+
+        \pour{i}{1}{totalCases}{}{            
+            \instruction{ajouterCaseListe(cases, i)}    
+        }
+        \affecter{\champPointeur{lab}{cases}}{\champPointeur{cases}{elements}}
+        \\
+        \desallouer{cases}
+        \\
+        \retourner{lab}}
+\end{algorithme}

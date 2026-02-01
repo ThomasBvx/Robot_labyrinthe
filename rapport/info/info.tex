@@ -1,0 +1,63 @@
+\section{Informatique}
+
+Parties:
+\begin{itemize}
+\item Analyse
+\item Conception préliminaire
+\item Conception détaillée
+\item Développement
+\end{itemize}
+
+\subsection{Analyse}
+\subsubsection{TAD}
+\input{info/Analyse/TAD.tex}
+\subsubsection{Analyse descendante}
+\input{info/Analyse/AnalyseDescendante.tex}
+\pagebreak
+\subsection{Conception préliminaire}
+\subsubsection{Opérations du TAD labyrinthe}
+\input{info/CP/CP_labyrinthe.tex}
+\subsubsection{IHM}
+\input{info/CP/CP_IHM.tex}
+\subsubsection{Logique Metier}
+\input{info/CP/CP_logique_metier.tex}
+\subsubsection{IMM}
+\input{info/CP/CP_IMM.tex}
+\pagebreak
+\subsection{Conception détaillée}
+\subsubsection{Structures}
+\input{info/CD/case.tex}
+\input{info/CD/labyrinthe.tex}
+\subsubsection{Opérations du Labyrinthe}
+\input{info/CD/creerLabyrinthePlein.tex}
+\input{info/CD/casserMur.tex}
+\input{info/CD/estDansLabyrinthe.tex}
+\input{info/CD/sontAccessibles.tex}
+\input{info/CD/caseVoisine.tex}
+\input{info/CD/directionsPossibles.tex}
+\input{info/CD/estUneIntersection.tex}
+
+\subsubsection{Opérations du chemin}
+\input{info/CD/creerMapDistance.tex}
+\input{info/CD/reconstituerChemin.tex}
+\input{info/CD/cheminEnDirections.tex}
+
+\subsubsection{IHM}
+\input{info/CD/creerLabyrinthe.tex}
+\input{info/CD/extraireCoteEntreeSortieDeTxt.tex}
+\input{info/CD/extraireLiens.tex}
+\subsubsection{Logique métier}
+\subsubsection{IMM}
+\input{info/CD/actualiserOrientationRobot.tex}
+\pagebreak
+\subsection{Conception en C}
+\subsubsection{Conventions de Nommage}
+\input{info/Dev/convention.tex}
+\subsubsection{Code C}
+\lstinputlisting[language=C, caption={chemin.c}, captionpos=t]{../programmes/labyrinthe/src/chemin.c}
+\lstinputlisting[language=C, caption={direction.c}, captionpos=t]{../programmes/labyrinthe/src/direction.c}
+\lstinputlisting[language=C, caption={IHM.c}, captionpos=t]{../programmes/labyrinthe/src/IHM.c}
+\lstinputlisting[language=C, caption={labyrinthe.c}, captionpos=t]{../programmes/labyrinthe/src/labyrinthe.c}
+\lstinputlisting[language=C, caption={listes.c}, captionpos=t]{../programmes/labyrinthe/src/listes.c}
+\lstinputlisting[language=C, caption={main.c}, captionpos=t]{../programmes/labyrinthe/src/main.c}
+\lstinputlisting[language=C, caption={labyrinthe.h}, captionpos=t]{../programmes/labyrinthe/include/labyrinthe.h}

@@ -1,0 +1,24 @@
+\begin{algorithme}
+    \fonction{caseVoisine}
+        {lab : Labyrinthe, num\_case: \naturelNonNul, direction : Direction}
+        {\naturelNonNul}
+        {estDansLabyrinthe(lab, num\_case)}
+        {}
+        {
+        \cas{direction}{
+            \casclausegenerale{HAUT}{
+            	\retourner{lab.cases[num\_case].liens[1]}
+            }\item{}
+            \casclausegenerale{BAS}{
+            	\retourner{lab.cases[num\_case].liens[2]}
+            }\item{}
+            \casclausegenerale{GAUCHE}{
+                \retourner{lab.cases[num\_case].liens[3]}
+            }\item{}
+            \casclausegenerale{DROITE}{
+                \retourner{lab.cases[num\_case].liens[4]}
+            }\item{}
+        }
+        
+	}
+\end{algorithme}

@@ -1,0 +1,79 @@
+\begin{algorithme}
+    \signatureFonction{creerLabyrinthePlein}
+        {cote : \naturelNonNul, entree : \naturelNonNul, positionEntree : Direction, sortie : \naturelNonNul, positionSortie : Direction}{\typePointeur{Labyrinthe}}
+        {entree $\geq$ 1 et entree $\leq$ $cote \times cote$ et sortie $\geq$ 1 et sortie $\leq$ $cote \times cote$ et entree $\neq$ sortie}
+
+    \vspace{1.5em}  % Ajoute un espace vertical de 1.5em
+
+    \signatureProcedure{casserMur}
+        {\paramEntreeSortie{lab : Labyrinthe}, \paramEntree{case1, case2 : \naturelNonNul}}
+        {estDansLabyrinthe(lab, case1) et estDansLabyrinthe(lab, case2)}
+
+    \vspace{1.5em}
+
+    \signatureFonction{estDansLabyrinthe}
+        {lab : Labyrinthe, num\_case : \naturelNonNul}{Boolean}
+        {}
+
+    \vspace{1.5em}
+
+    \signatureFonction{sontAccessibles}
+        {lab : Labyrinthe, case1, case2 : \naturelNonNul}{Boolean}
+        {estDansLabyrinthe(lab, case1) et estDansLabyrinthe(lab, case2)}
+
+    \vspace{1.5em}
+
+    \signatureFonction{caseVoisine}
+        {lab : Labyrinthe, num\_case : \naturelNonNul, direction: Direction}{\naturelNonNul}
+        {estDansLabyrinthe(lab, case1) et estDansLabyrinthe(lab, case2)}
+
+    \vspace{1.5em}
+
+    \signatureFonction{obtenirEntree}
+        {lab : Labyrinthe}{\naturelNonNul}
+        {}
+
+    \vspace{1.5em}
+
+    \signatureFonction{obtenirSortie}
+        {lab : Labyrinthe}{\naturelNonNul}
+        {}
+
+    \vspace{1.5em}
+
+    \signatureFonction{obtenirTaille}
+        {lab : Labyrinthe}{\naturelNonNul}
+        {}
+
+    \vspace{1.5em}
+
+    \signatureFonction{obtenirPositionEntree}
+        {lab : Labyrinthe}{Direction}
+        {}
+
+    \vspace{1.5em}
+
+    \signatureFonction{obtenirPositionSortie}
+        {lab : Labyrinthe}{Direction}
+        {}
+
+    \vspace{1.5em}
+
+    \signatureFonction{directionsPossibles}
+        {lab : Labyrinthe, num\_case : \naturelNonNul}{Liste<Direction>}
+        {estDansLabyrinthe(lab, num\_case)}
+
+    \vspace{1.5em}
+
+    \signatureFonction{obtenirDirection}
+        {lab : Labyrinthe, case1, case2 : \naturelNonNul}{Direction}
+        {estDansLabyrinthe(lab, case1) et estDansLabyrinthe(lab, case2)}
+
+    \vspace{1.5em}
+
+    \signatureFonction{estUneIntersection}
+        {lab : Labyrinthe, num\_case : \naturelNonNul, direction: Direction}{\booleen}
+        {estDansLabyrinthe(lab, num\_case)}
+     
+\end{algorithme}
+

@@ -1,0 +1,75 @@
+%% Creator: Inkscape 1.2.2 (b0a8486541, 2022-12-01), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'shema_robot_svg-tex.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{1405.125bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.35895383)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{shema_robot_svg-tex.pdf}}%
+    \put(0.01574593,0.08219909){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}1.\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{shema_robot_svg-tex.pdf}}%
+    \put(0.01788097,0.24713104){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}2.\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{shema_robot_svg-tex.pdf}}%
+    \put(0.2207099,0.27115025){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}3.\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{shema_robot_svg-tex.pdf}}%
+    \put(0.23245263,0.3485455){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Gestion des Virages\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{shema_robot_svg-tex.pdf}}%
+    \put(0.81051508,0.32559381){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Suivi de ligne\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{shema_robot_svg-tex.pdf}}%
+    \put(0.6178276,0.28075794){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}1.\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{shema_robot_svg-tex.pdf}}%
+    \put(0.75980785,0.28075794){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}2.\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=8]{shema_robot_svg-tex.pdf}}%
+    \put(0.91406459,0.27969042){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}3.\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=9]{shema_robot_svg-tex.pdf}}%
+    \put(0.41820123,0.28182546){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}4.\end{tabular}}}}%
+  \end{picture}%
+\endgroup%

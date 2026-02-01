@@ -1,0 +1,91 @@
+\section*{Règles de codage pour les fichiers .h et .c}
+
+\subsection*{Fichiers .h}
+
+\begin{itemize}
+    \item Les bibliothèques systèmes sont incluses avant les bibliothèques locales.
+    \item Le \texttt{camelCase} doit être utilisé partout.
+    \item Pour les fonctions utilisant ou renvoyant un pointeur, l’étoile doit être collée à l’identifiant et non au type.
+    \item Toutes les signatures doivent être mises sur des lignes successives, sans sauter de ligne entre elles.
+    \item Chaque fonction/procédure de module commence par l'identifiant du module, suivi d'un \_, etc : ID\_fonction.
+    \item Les enums, ainsi que les constantes sont en snake\_case, et en majuscule.
+\end{itemize}
+
+Exemple d’un fichier \texttt{header.h} :
+
+\begin{lstlisting}[language=C]
+// Debut exemple
+#ifndef __HEADER__
+#define __HEADER__
+
+#include <a.h>
+#include <b.h>
+#include "c.h"
+#include "d.h"
+
+typedef enum {
+    A,
+    B,
+    C,
+    D
+} nomEnum;
+
+typedef struct {
+    type1 var1;
+    type2 var2;
+} nomStruct;
+
+type1 nomFonction1(type var);
+type2 *nomFonction(type *var);
+
+#endif
+// Fin exemple
+\end{lstlisting}
+
+\subsection*{Fichiers .c}
+
+\begin{itemize}
+    \item Les bibliothèques systèmes sont incluses avant les bibliothèques locales.
+    \item Le \texttt{camelCase} doit être utilisé partout.
+    \item Des tabulations ou 4 espaces doivent être utilisés après chaque retour à la ligne.
+    \item Pour les fonctions utilisant ou renvoyant un pointeur, l’étoile doit être collée à l’identifiant et non au type : \texttt{type *fonction(type *var)}.
+    \item Pas d’espace entre un \texttt{if} et une parenthèse : \texttt{if(var)}.
+    \item Un espace doit être mis entre chaque opérande et opérateur : \texttt{if(var + 1 == 2)}.
+    \item Les accolades sont mises après un retour à la ligne dans les fonctions, les \texttt{if} et les \texttt{while}.
+    \item Si un \texttt{if}, un \texttt{for}, ou un \texttt{while} contient une seule instruction, les accolades ne sont pas nécessaires.
+    \item Dans un \texttt{for}, il faut un espace après les \texttt{;} et pas d’espace avant.
+    \item Dans une fonction, toutes les variables, même les compteurs de boucle, doivent être déclarées au début de la fonction. Puis, un saut de ligne est nécessaire avant le corps de la fonction.
+\end{itemize}
+
+Exemple d’un fichier \texttt{main.c} :
+
+\begin{lstlisting}[language=C]
+// Debut exemple
+type *fonction(type *var)
+{
+    if(var)
+    {
+        return 1;
+    }
+
+    while(true)
+    {
+        a = 1;
+    }
+
+    for(i = 0; i < 5; i++)
+        return true;
+}
+
+type fonction(type var)
+{
+    type1 a, b;
+    type2 *c;
+    type3 d;
+    int i;
+
+    for(i = 0; i < 9; i++)
+        return true;
+}
+// Fin exemple
+\end{lstlisting}

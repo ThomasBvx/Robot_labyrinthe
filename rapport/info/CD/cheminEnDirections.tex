@@ -1,0 +1,49 @@
+\begin{algorithme}
+	\fonction{cheminEnDirections}
+		{lab : Labyrinthe, chemin : <Liste<\naturelNonNul>}
+		{Liste<\naturelNonNul>}
+		{}
+		{cheminDir : Liste<\naturelNonNul> \\ etapeChemin, caseActuelle, caseSuivante, i : \naturelNonNul \\ directions : \tableauUneDimension{4}{de Direction} \\ direction : Direction}
+		{
+		\affecter{cheminDir}{Liste()}
+		\item{ajouterElement(cheminDir, directionOpposee(obtenirPositionEntree(lab))}
+		\affecter{directions[1]}{HAUT}
+		\affecter{directions[2]}{BAS}
+		\affecter{directions[3]}{GAUCHE}
+		\affecter{directions[4]}{DROITE}
+		\affecter{etapeChemin}{0}
+		\tantque{obtenirElement(chemin, etapeChemin) $\neq$ obtenirSortie(lab)}
+		{
+			\affecter{caseActuelle}{obtenirElement(chemin,etapeChemin)}
+			\affecter{caseSuivante}{obtenirElement(chemin, etapeChemin + 1)}
+			\pour{i}{1}{4}{}
+			{
+				\affecter{direction}{directions[i]}
+				\sialorssinon{caseVoisine(lab, caseActuelle, directions) = caseSuivante}
+				{
+					\sialorssinon{obtenirElement(cheminDir, longueur(cheminDir)) = direction}
+					{
+						\sialorssinon{estUneIntersection(lab, caseActuelle, direction)}
+						{
+							\item{ajouterElement(cheminDir, direction)}
+						}
+						{}
+					}
+					{\item{ajouterElement(cheminDir, direction)}}
+				}
+				{}
+			}
+			\affecter{etapeChemin}{etapeChemin + 1}
+		}
+		\sialorssinon{obtenirElement(cheminDir, longueur(cheminDir)) = obtenirPositionSortie(lab)}
+		{
+			\sialorssinon{estUneIntersection(lab, obtenirSortie(lab), obtenirElement(cheminDir, longueur(cheminDir)))}
+			{
+				\item{ajouterElement(cheminDir, obtenirPositionSortie(lab))}
+			}
+			{}
+		}
+		{\item{ajouterElement(cheminDir, obtenirPositionSortie(lab))}}
+		\retourner{cheminDir}
+		}
+\end{algorithme}

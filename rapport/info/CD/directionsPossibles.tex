@@ -1,0 +1,37 @@
+\begin{algorithme}
+    \fonction{directionPossibles}
+        {lab : Labyrinthe, num\_case : \naturelNonNul}
+        {\tableauUneDimension{4}{de}{ Direction}}
+        {estDansLabyrinthe(lab, num\_case)}
+        {directionPos : \tableauUneDimension{4}{de}{Direction} \\ i, numCaseHaut, numCaseBas, numCaseGauche, numCaseDroite, largeurLab : \naturel}
+        {\affecter{largeurLab}{obtenirTaille(lab)}
+        \affecter{directionPos}{Liste()}
+        \pour{i}{1}{4}{}{
+            \item directionPos[i] = -1}
+        \\
+        \affecter{numCaseHaut}{num\_case - largeurLab}
+        \affecter{numCaseBas}{num\_case + largeurLab}
+        \affecter{numCaseGauche}{num\_case - 1}
+        \affecter{numCaseDroite}{num\_case + 1}
+        \\
+        \sialorssinon{estDansLabyrinthe(numCaseHaut) et sontAccessibles(lab, case, numCaseHaut)}
+            {\item directionPos[1] = HAUT}
+            {}
+        \\
+        \sialorssinon{estDansLabyrinthe(numCaseBas) et sontAccessibles(lab, case, numCaseBas)}
+            {\item directionPos[2] = BAS}
+            {}
+        \\
+        \sialorssinon{estDansLabyrinthe(numCaseGauche) et sontAccessibles(lab, case, numCaseGauche)}
+            {\item directionPos[3] = GAUCHE}
+            {}
+        \\
+        \sialorssinon{estDansLabyrinthe(numCaseDroite) et sontAccessibles(lab, case, numCaseDroite)}
+            {\item directionPos[4] = DROITE}
+            {}
+        \\
+        \retourner{directionPos}}
+
+
+
+\end{algorithme}

@@ -1,0 +1,41 @@
+\section{Electronique}
+
+Nous allons aborder dans cette partie l'ensemble de la réalisation et de la conception du robot physique,
+c'est à dire l'ensemble de ses composants, leur fonctionnement et leur nécessité, ainsi que le cablage.
+
+\subsection{Schéma}
+\input{elec/schema/schema.tex}
+\subsection{Cablage des Composants}
+\input{elec/cablage/cablage.tex}
+\subsection{Rôles des Composants}
+\input{elec/fonctionnement/fonctionnement.tex}
+\pagebreak
+\subsection{Stratégie adoptée}
+\input{elec/strategie/strategie.tex}
+\input{elec/strategie/suivreLigne.tex}
+\pagebreak
+\subsection{Programmation}
+\input{elec/codeElec/codeElec.tex}
+\subsubsection{Analyse Descendante}
+\input{elec/codeElec/AnalyseDescendanteRobot.tex}
+\subsubsection{Code C}
+\lstinputlisting[language=C, caption={capteur.h}, captionpos=t]{../programmes/robot/include/capteur.h}
+\lstinputlisting[language=C, caption={capteur.c}, captionpos=t]{../programmes/robot/src/capteur.c}
+
+\lstinputlisting[language=C, caption={gpio.h}, captionpos=t]{../programmes/robot/include/gpio.h}
+\lstinputlisting[language=C, caption={gpio.c}, captionpos=t]{../programmes/robot/src/gpio.c}
+
+\lstinputlisting[language=C, caption={IHM.h}, captionpos=t]{../programmes/robot/include/IHM.h}
+\lstinputlisting[language=C, caption={IHM.c}, captionpos=t]{../programmes/robot/src/IHM.c}
+
+\lstinputlisting[language=C, caption={IMM.h}, captionpos=t]{../programmes/robot/include/IMM.h}
+\lstinputlisting[language=C, caption={IMM.c}, captionpos=t]{../programmes/robot/src/IMM.c}
+
+\lstinputlisting[language=C, caption={moteur.h}, captionpos=t]{../programmes/robot/include/moteur.h}
+\lstinputlisting[language=C, caption={moteur.c}, captionpos=t]{../programmes/robot/src/moteur.c}
+
+\lstinputlisting[language=C, caption={robot.h}, captionpos=t]{../programmes/robot/include/robot.h}
+\lstinputlisting[language=C, caption={robot.c}, captionpos=t]{../programmes/robot/src/robot.c}
+
+\lstinputlisting[language=C, caption={main.c}, captionpos=t]{../programmes/robot/src/main.c}
+\pagebreak

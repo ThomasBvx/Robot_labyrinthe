@@ -1,0 +1,108 @@
+\begin{algorithme}
+    \typeEnumere{Direction}{HAUT, BAS, GAUCHE, DROITE}
+    \typeEnumere{Commande}{AV, TD, TG}
+\end{algorithme}
+
+
+\begin{tad}
+    \tadNom{Labyrinthe}
+    \tadDependances{\naturelNonNul, Direction, \booleen}
+
+    \begin{tadOperations}{fixerMatriceLabyrinthe}
+
+        \tadOperationAvecPreconditions{creerLabyrinthePlein}{\tadParams{\naturelNonNul, \naturelNonNul, Direction, \naturelNonNul, Direction}}{\tadParams{Labyrinthe}}
+        
+        \tadOperationAvecPreconditions{casserMur}{\tadParams{Labyrinthe, \naturelNonNul, \naturelNonNul}}{\tadParams{Labyrinthe}}
+        
+        \tadOperation{estDansLabyrinthe}{\tadParams{Labyrinthe,\naturelNonNul}}{\tadParams{\booleen}}
+        
+        \tadOperationAvecPreconditions{sontAccessibles}{\tadParams{Labyrinthe, \naturelNonNul, \naturelNonNul}}{\tadParams{\booleen}}
+        
+        \tadOperationAvecPreconditions{caseVoisine}{\tadParams{Labyrinthe, \naturelNonNul, Direction}}{\tadParams{\naturelNonNul}}
+        
+        \tadOperation{obtenirEntree}{\tadParams{Labyrinthe}}{\tadParams{\naturelNonNul}}
+        
+        \tadOperation{obtenirSortie}{\tadParams{Labyrinthe}}{\tadParams{\naturelNonNul}}
+        
+        \tadOperation{obtenirTaille}{\tadParams{Labyrinthe}}{\tadParams{\naturelNonNul}}
+        
+        \tadOperation{obtenirPositionEntree}{\tadParams{Labyrinthe}}{\tadParams{Direction}}
+        
+        \tadOperation{obtenirPositionSortie}{\tadParams{Labyrinthe}}{\tadParams{Direction}}
+        
+        \tadOperationAvecPreconditions{directionsPossibles}{\tadParams{Labyrinthe, \naturelNonNul}}{\tadParams{Liste<Direction>}}
+        
+        \tadOperationAvecPreconditions{obtenirDirection}{\tadParams{Labyrinthe, \naturelNonNul, \naturelNonNul, \booleen}}{Direction}
+
+        \tadOperationAvecPreconditions{estUneIntersection}{\tadParams{Labyrinthe, \naturelNonNul, Direction}}{\booleen}
+
+    \end{tadOperations}
+    
+    \begin{tadPreconditions}{fixerMurLabyrinthe}
+
+        \tadPrecondition{creerLabyrinthePlein}{creerLabyrinthePlein(ncotes, nDebut, pDebut, nFin, pFin) : nDebut >= 1 et nDebut <= ncotes*ncotes et nFin >= 1 et nFin <= ncotes*ncotes et nDebut $\neq$ nFin}
+        \tadPrecondition{casserMur}{casserMur(l, n1, n2) : estDansLabyrinthe(l,n1) et estDansLabyrinthe(l,n2)}
+        \tadPrecondition{caseVoisine}{caseVoisine(l, n, d) : estDansLabyrinthe(l,n)}
+        \tadPrecondition{sontAccessibles}{sontAccessibles(l, n1, n2) : estDansLabyrinthe(l,n1) et estDansLabyrinthe(l,n2)}
+        \tadPrecondition{directionsPossibles}{directionsPossibles(l, n) : estDansLabyrinthe(l,n)}
+        \tadPrecondition{obtenirDirection}{obtenirDirection(l, n1, n2) : estDansLabyrinthe(l,n1) et estDansLabyrinthe(l,n2)}
+        \tadPrecondition{estUneIntersection}{estUneIntersection(l, n, d) : estDansLabyrinthe(l,n)}
+    
+    \end{tadPreconditions}
+    
+    \begin{tadSemantiques}{creerLabyrinthePlein}
+
+        \tadSemantique{creerLabyrinthePlein}{ Crée un labyrinthe avec un nombre de cases par côté, une entrée et une sortie définies par leurs positions et directions.}
+        
+        \tadSemantique{casserMur}{ Modifie le lien entre deux cases pour les rendre accessibles.}
+        
+        \tadSemantique{sontAccessibles}{ Vérifie si deux cases du labyrinthe sont accessibles.}
+        
+        \tadSemantique{caseVoisine}{ Renvoie la case voisine d'une case donnée dans une direction précise.}
+        
+        \tadSemantique{directionsPossibles}{ Renvoie la liste des directions des cases acceessibles pour une case.}
+
+        \tadSemantique{obtenirDirection}{ Renvoie la direction reliant une case à une autre.}
+
+        \tadSemantique{estUneIntersection}{ Permets de connaitre si une case est une intersection selon sa direction.}
+        
+        
+        
+
+    \end{tadSemantiques}
+
+    \begin{tadAxiomes}
+        
+        \tadAxiome{obtenirEntree}{(creerlabPLein(cote, e, de, s, ds)) = e}
+        
+        \tadAxiome{obtenirSortie}{(creerlabPLein(cote, e, de, s, ds)) = s}
+        
+        \tadAxiome{obtenirTaille}{(creerlabPLein(cote, e, de, s, ds)) = cote}
+        
+        \tadAxiome{obtenirPositionEntree}{(creerlabPLein(cote, e, de, s, ds)) = de}
+        
+        \tadAxiome{obtenirPositionSortie}{(creerlabPLein(cote, e, de, s, ds)) = ds}
+        
+        \tadAxiome{sontAccessibles}{(casserMur(lab, c1, c2), c1, c2)}
+        
+        \tadAxiome{non}{ sontAccessibles}{(creerlabPLein(cote, e, de, s, ds), c1, c2) }
+        
+        \tadAxiome{caseVoisine}{(lab, c, HAUT) = c - obtenirTaille(lab)}
+        
+        \tadAxiome{caseVoisine}{(lab, c, BAS) = c + obtenirTaille(lab)}
+        
+        \tadAxiome{caseVoisine}{(lab, c, GAUCHE) = c - 1}
+        
+        \tadAxiome{caseVoisine}{(lab, c, DROIT) = c + 1}
+        
+        \tadAxiome{obtenirDirection}{(lab, c, c - obtenirTaille(lab)) = HAUT }
+        
+        \tadAxiome{obtenirDirection}{(lab, c, c + obtenirTaille(lab)) = BAS }
+        
+        \tadAxiome{obtenirDirection}{(lab, c, c - 1) = GAUCHE }
+        
+        \tadAxiome{obtenirDirection}{(lab, c, c + 1) = DROITE }
+    
+    \end{tadAxiomes}
+
+\end{tad}

@@ -1,0 +1,22 @@
+\begin{algorithme}
+    \fonction{estUneIntersection}
+        {lab : Labyrinthe, num\_case : \naturelNonNul, direction : Direction}
+        {\booleen}
+        {estDansLabyrinthe(lab, num\_case)}
+        {i : \naturelNonNul \\ directions : \tableauUneDimension{4}{de}{ Direction}}
+        {\affecter{directions}{directionsPossibles(lab, num\_case)}
+            \pour{i}{1}{4}{}{
+                \sialorssinon{obtenirElement(directions, i) = HAUT ou obtenirElement(directions, i) = BAS}
+                    {\sialorssinon{direction = GAUCHE ou direction = DROITE}
+                        {\retourner{VRAI}}
+                    {}}
+                {}
+                \sialorssinon{obtenirElement(directions, i) = GAUCHE ou obtenirElement(directions, i) = DROITE}
+                    {\sialorssinon{direction = HAUT ou direction = BAS}
+                        {\retourner{VRAI}}
+                    {}}
+                {}
+            }
+            \retourner{FAUX}
+	    }
+\end{algorithme}

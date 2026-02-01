@@ -1,0 +1,59 @@
+\begin{algorithme}
+    \fonction{extraireLiens}
+        {nomFichier : \chaine, nbEntiers :\naturelNonNul}
+        {Liste<\naturelNonNul>}
+        {}
+        {fichier : \typePointeur{Fichier} \\ entiers : Liste<\naturelNonNul> \\ temp :Liste<\naturelNonNul> \\ entier1,entier2 :\naturelNonNul \\ ligne : \chaine(6) \\ i : \naturelNonNul}
+        {
+            \affecter{fichier}{ouvrir(nomFichier, "r")}
+            \affecter{entiers}{\motclefPointeurNULL}
+            \sialorssinon{fichier = \motclefPointeurNULL}
+                {
+                \ecrire{"Erreur : impossible d'ouvrir le fichier ", nomFichier}
+                \retourner{\motclefPointeurNULL}
+                }
+                {}
+                
+            \affecter{nbEntiers}{0}
+
+            
+            \pour{i}{0}{2}{}
+                {\instruction{lireLigne(fichier, ligne, tailleDe(ligne))}}
+            
+            \tantque{lireLigne(fichier, ligne, tailleDe(ligne))}
+                {
+                \sialorssinon{extraireEntiers(ligne, entier1, entier2) = 2}
+                    {
+                    \affecter{temp}{reallouer(entiers, (nbEntiers + 1) * tailleDe(i))}
+                    \sialorssinon{temp = \motclefPointeurNULL}
+                        {
+                        \ecrire{"Erreur : allocation mémoire échouée"}
+                        \instruction{liberer(entiers)}
+                        \instruction{fermer(fichier)}
+                        \retourner{\motclefPointeurNULL}
+                        }
+                        {}
+                    \affecter{entiers}{temp}
+                    \affecter{entiers[nbEntiers]}{entier1}
+                    \affecter{nbEntiers}{nbEntiers+1}
+                    \affecter{temp}{reallouer(entiers, (nbEntiers + 1) * tailleDe(i))}
+                    \sialorssinon{temp = \motclefPointeurNULL}
+                        {
+                        \ecrire{"Erreur : allocation mémoire échouée"}
+                        \instruction{liberer(entiers)}
+                        \instruction{fermer(fichier)}
+                        \retourner{\motclefPointeurNULL}
+                        }
+                        {}
+                    \affecter{entiers}{temp}
+                    \affecter{entiers[nbEntiers]}{entier2}
+                    \affecter{nbEntiers}{nbEntiers+1}                        
+                    }                          
+                    {}
+                }
+
+            \instruction{fermer(fichier)}
+            \retourner{entiers}
+        }
+
+\end{algorithme}

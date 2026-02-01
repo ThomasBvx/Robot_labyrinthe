@@ -1,0 +1,14 @@
+\begin{algorithme}
+    \fonction{estDansLabyrinthe}
+        {lab : Labyrinthe, case : \naturelNonNul}
+        {\booleen}
+        {}
+        {cote, totalCases : \naturelNonNul}
+        {\affecter{cote}{obtenirTaille(lab)}
+        \affecter{totalCases}{$cote \times cote$}
+        
+        \sialorssinon{numeroCase $<$ 1 ou numeroCase $>$ totalCases}
+            {\retourner{FAUX}}
+            {\retourner{VRAI}}
+	}
+\end{algorithme}

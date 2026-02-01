@@ -1,0 +1,12 @@
+\begin{algorithme}
+    \fonction{sontAccessibles}
+        {lab : Labyrinthe, case1, case2 : \naturelNonNul}
+        {\booleen}
+        {estDansLabyrinthe(lab, case1) et estDansLabyrinthe(lab, case2)}
+        {direction : Direction}
+        {
+        \affecter{direction}{obtenirDirection(lab, case1, case2)}
+        \retourner{caseVoisine(lab, case1, direction) == case2}
+        
+	}
+\end{algorithme}

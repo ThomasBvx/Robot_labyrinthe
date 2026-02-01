@@ -1,0 +1,22 @@
+\begin{algorithme}
+	\fonction{creerLabyrinthe}
+		{nomFichier : Chaine de Caractères}
+		{Labyrinthe}
+		{}
+		{ cote,entree,sortie,nbEntiers:\naturelNonNul \\ positionEntree,positionSortie : Direction \\entiers : Liste<\naturelNonNul> \\ labyrinthe : \typePointeur{Labyrinthe}}
+        {   
+            \sialorssinon{extraireCoteEntreeSortieDeTxt(nomFichier,cote,entree,positionEntree,sortie,positionSortie)}
+                        {   \affecter{labyrinthe}{creerLabyrinthePlein(cote,entree,sortie,positionEntree,sortie)} 
+                            \affecter{entiers}{extraireLiens(nomFichier,nbEntiers)}
+                            \pour{i}{0}{nbEntiers-1}{2}
+                            {
+                                \instruction{casserMur(labyrinthe,entiers[i],entiers[i+1])}
+                            }
+                            \retourner labyrinthe
+                        }
+                        {}
+            
+            \retourner{\motclefPointeurNULL}
+            }
+
+\end{algorithme}

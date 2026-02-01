@@ -1,0 +1,38 @@
+\begin{algorithme}
+	\fonction{reconstituerChemin}
+		{lab : Labyrinthe, mapDistance : Liste<Liste<\naturelNonNul> >}
+		{Liste<\naturelNonNul>}
+		{}
+		{chemin, lCasesDistance : Liste<\naturelNonNul> \\ distance, caseSortie, caseEntree, i, j, caseParent, caseEnfant : \naturelNonNul \\ directions : \tableauUneDimension{4}{de Direction} \\ trouve : \booleen}
+		{
+		\affecter{caseSortie}{obtenirSortie(lab)}
+		\affecter{caseEntree}{obtenirEntree(lab)}
+		\affecter{distance}{longueur(mapDistance)}
+		\affecter{chemin}{Liste()}
+		{\item{ajouter(chemin, caseSortie}}
+		\tantque{obtenirElement(chemin, longueur(chemin) $\neq$ caseEntree}
+		{
+			\affecter{distance}{distance - 1}
+			\affecter{caseParent}{obtenirElement(chemin, longueur(chemin))}
+			\affecter{directions}{directionsPossibles(lab, caseParent)}
+			\affecter{trouve}{FAUX}
+			\affecter{lCasesDistance}{Liste()}
+			\pour{i}{1}{4}{}
+			{
+				\affecter{lCasesDistance}{obtenirElement(mapDistance, distance)}
+				\pour{j}{1}{longueur(lCasesDistance)}{}
+				{
+					\affecter{caseEnfant}{obtenirElement(lCasesDistance, j)}
+					\sialorssinon{caseVoisine(lab, caseParent, directions[i]) = caseEnfant et non trouve}
+					{
+						\affecter{trouve}{VRAI}
+						{\item{ajouterElement(chemin, caseEnfant)}}
+					}
+					{}
+				}
+			}
+		}
+		\affecter{chemin}{inverserListe(chemin)}
+		\retourner{chemin}
+		}
+\end{algorithme}

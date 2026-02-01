@@ -1,0 +1,44 @@
+\begin{algorithme}
+	\fonction{creerMapDistance}
+		{lab : Labyrinthe}
+		{Liste<Liste<\naturelNonNul> >}
+		{}
+		{mapDistance : Liste<Liste<\naturelNonNul> > \\ lDistance, caseVisitees, lDistanceSuiv : Liste<\naturelNonNul> \\ distance, caseActuelle, caseVois, i, j, tailleListe : \naturelNonNul \\ directions : \tableauUneDimension{4}{de Direction}}
+		{
+		\affecter{mapDistance}{Liste()}
+		\affecter{lDistance}{Liste()}
+		\affecter{distance}{0}
+		\affecter{caseVisitees}{Liste()}
+		{\item{ajouter(caseVisitees, obtenirEntree(lab))}}
+		{\item{ajouter(lDistance, obtenirEntree(lab))}}
+		{\item{ajouter(mapDistance, lDistance)}}
+		\tantque{non estPresent(obtenirElement(mapDistance, distance), obtenirSortie(lab))}
+		{
+			\affecter{lDistanceSuiv}{Liste()}
+			\affecter{distance}{distance + 1}
+			\affecter{lDistance}{obtenirElement(mapDistance, distance)}
+			\affecter{tailleListe}{longueur(lDistance)}
+			\pour{i}{1}{tailleListe}{}
+			{
+				\affecter{caseActuelle}{obtenirElement(lDistance, i)}
+				\affecter{directions}{directionsPossibles(lab, caseActuelle)}
+				\pour{j}{1}{4}{}
+				{
+					\sialorssinon{directions[j] $\neq$ -1}
+					{
+						\affecter{caseVois}{caseVoisine(lab, caseActuelle, directions[j])}
+						\sialorssinon{non estPresent(caseVisitees, caseVois)}
+						{
+							{\item ajouter(lDistanceSuiv, caseVois)}
+							{\item ajouter(caseVisitees, caseVois)}
+						}
+						{}
+					}
+					{}
+				}
+			}
+			{\item{ajouter(mapDistance, lDistanceSuiv)}}
+		}
+		\retourner{mapDistance}
+		}
+\end{algorithme}
